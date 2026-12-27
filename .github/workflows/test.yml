@@ -47,5 +47,6 @@ jobs:
         with:
           cluster_name: lab
           location: us-central1
-      - run: sed "s|image: .*orders-api:.*|image: $IMAGE|" api.yaml | kubectl apply -f -
+      - run: |
+         sed "s|image: .*orders-api:.*|image: $IMAGE|" api.yaml | kubectl apply -f -
       - run: kubectl rollout status deployment/api --timeout=600s
