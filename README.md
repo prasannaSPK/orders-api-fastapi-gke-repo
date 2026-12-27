@@ -1,3 +1,7 @@
+
+<img width="3358" height="1346" alt="image" src="https://github.com/user-attachments/assets/b3092af4-d674-4fcb-a8f5-26a070c3a9f7" />
+
+
 # Orders API: FastAPI, PostgreSQL, Docker, GKE and CI/CD
 
 A learning project: a REST API that creates and fetches orders, taken from a laptop to Google Kubernetes Engine (GKE) with an automated pipeline.
