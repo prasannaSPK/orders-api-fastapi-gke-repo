@@ -124,3 +124,45 @@ gcloud container clusters delete lab --region=us-central1
 gcloud container clusters list
 ```
 Without the cluster, the deploy job fails on new pushes.
+
+
+___
+
+
+## Messaging with Google Pub/Sub
+
+A first look at event-driven messaging for the Orders project.
+
+```
+publisher -> topic (orders) -> subscription (orders-worker) -> subscriber
+```
+
+### Commands
+```bash
+gcloud services enable pubsub.googleapis.com
+gcloud pubsub topics create orders
+gcloud pubsub subscriptions create orders-worker --topic=orders
+gcloud pubsub topics publish orders --message='{"id": 1, "item": "pizza"}'
+gcloud pubsub subscriptions pull orders-worker --auto-ack --limit=5
+```
+
+### Key ideas
+- A publisher sends messages without waiting for them to be processed
+- A subscriber acknowledges a message once it has handled it
+- Unacknowledged messages are delivered again
+- Delivery can repeat, so processing should be idempotent
+- Order isn't guaranteed by default
+
+### Cleanup
+```bash
+gcloud pubsub subscriptions delete orders-worker
+gcloud pubsub topics delete orders
+```
+
+### Next steps
+Publish from the FastAPI app and add a Python worker
+
+<img width="2082" height="1010" alt="image" src="https://github.com/user-attachments/assets/4658853e-c439-4914-bba0-ff2632ccb33a" />
+
+
+
